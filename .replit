@@ -1,3 +1,26 @@
 modules = ["java-graalvm22.3"]
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Library Bot"
+
+[[workflows.workflow]]
+name = "Library Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd src && java LibraryBot"
+
+[workflows.workflow.metadata]
+outputType = "console"
